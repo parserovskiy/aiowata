@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aiowata"
-version = "0.1.0"
+version = "0.1.1"
 description = "Async Python SDK for the WATA payment system"
 readme = "README.md"
 license = "MIT"

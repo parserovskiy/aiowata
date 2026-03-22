@@ -218,9 +218,8 @@ class WebhookPayload:
 
     transaction_type: TransactionType
     kind: TransactionKind
-    id: str
-    """Payment link ID (not the transaction ID)."""
     transaction_id: str
+    original_transaction_id: str | None
     terminal_public_id: str
     transaction_status: TransactionStatus
     terminal_name: str
@@ -234,6 +233,7 @@ class WebhookPayload:
     payment_time: datetime | None = None
     email: str | None = None
     payment_link_id: str | None = None
+    card_masked_number: str | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> WebhookPayload:
@@ -241,8 +241,8 @@ class WebhookPayload:
         return cls(
             transaction_type=TransactionType(data["transactionType"]),
             kind=TransactionKind(data["kind"]),
-            id=data["id"],
             transaction_id=data["transactionId"],
+            original_transaction_id=data.get("originalTransactionId"),
             terminal_public_id=data["terminalPublicId"],
             transaction_status=TransactionStatus(data["transactionStatus"]),
             terminal_name=data.get("terminalName", ""),
@@ -256,6 +256,7 @@ class WebhookPayload:
             payment_time=_parse_dt(data.get("paymentTime")),
             email=data.get("email"),
             payment_link_id=data.get("paymentLinkId"),
+            card_masked_number=data.get("cardMaskedNumber"),
         )
 
     @classmethod
